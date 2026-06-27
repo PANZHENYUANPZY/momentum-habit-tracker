@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Momentum — Project Documentation (Web Champ)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --paper:#ffffff; --ink:#211b16; --ember:#e0532a; --mute:#6f655c; --line:#e7ddd0; --soft:#faf6f0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:var(--paper); line-height:1.6; }
+  .wrap { max-width:820px; margin:0 auto; padding:64px 56px; }
+  .eyebrow { font-size:.8rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--ember); }
+  h1 { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:3rem; letter-spacing:-.02em; margin:.5rem 0 .3rem; }
+  .sub { color:var(--mute); font-size:1.1rem; margin-bottom:2.2rem; }
+  h2 { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.5rem; margin:2.4rem 0 .8rem; padding-top:1.6rem; border-top:1px solid var(--line); }
+  h2:first-of-type { border-top:none; padding-top:0; }
+  p { margin:.6rem 0; }
+  ul,ol { margin:.6rem 0 .6rem 1.3rem; }
+  li { margin:.35rem 0; }
+  code,pre { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.92em; }
+  pre { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow:auto; margin:.8rem 0; }
+  a { color:var(--ember); }
+  table { border-collapse:collapse; width:100%; margin:.8rem 0; }
+  td,th { border:1px solid var(--line); padding:8px 12px; text-align:left; font-size:.97rem; }
+  th { background:var(--soft); }
+  .meta { background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin:1rem 0; font-size:.97rem; }
+  @media print { @page{ size:A4; margin:16mm; } .wrap{ padding:0; max-width:none; } a{ color:var(--ink); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Project Documentation · Web Champ</div>
+  <h1>Momentum</h1>
+  <div class="sub">Build better habits, one day at a time — a calm, private, local-first habit tracker.</div>
+
+  <div class="meta">
+    <b>Live demo:</b> <a href="https://zhenyuanpan-momentum.surge.sh">https://zhenyuanpan-momentum.surge.sh</a><br/>
+    <b>Source code:</b> <a href="https://github.com/ZhenyuanPAN822/momentum-habit-tracker">github.com/ZhenyuanPAN822/momentum-habit-tracker</a>
+  </div>
+
+  <h2>1. Project Overview</h2>
+  <p>Momentum is a fully-functional web application that helps people build and keep habits. It is designed around a single insight: what keeps people going is <em>visible, day-by-day consistency</em>. Instead of accounts, feeds and heavy gamification, Momentum shows your current streak front and centre, lets you check in with one tap, and renders your history as a GitHub-style consistency heatmap.</p>
+  <p>It is <strong>local-first</strong>: everything is stored in the browser via <code>localStorage</code>, so it works offline, needs no sign-up, and never sends your data anywhere.</p>
+
+  <h2>2. Key Features</h2>
+  <ul>
+    <li><b>Daily check-ins</b> — tap a habit to mark it done for today; streaks and stats recompute instantly.</li>
+    <li><b>Per-habit streaks</b> with current and personal-best counts, each habit colour-coded.</li>
+    <li><b>Consistency heatmap</b> — a 20-week GitHub-style grid showing how consistently you've shown up.</li>
+    <li><b>Live dashboard</b> — 30-day completion rate, total check-ins, and active-habit count.</li>
+    <li><b>Add / manage habits</b> with emoji and colour.</li>
+    <li><b>Local-first & private</b> — no backend, no account, fully offline-capable.</li>
+  </ul>
+
+  <h2>3. Technologies Used</h2>
+  <table>
+    <tr><th>Area</th><th>Tech</th></tr>
+    <tr><td>UI framework</td><td>React 19</td></tr>
+    <tr><td>Build tooling</td><td>Vite 8</td></tr>
+    <tr><td>Styling / design system</td><td>Tailwind CSS 3, Bricolage Grotesque + Inter</td></tr>
+    <tr><td>Data viz</td><td>Hand-built CSS/SVG heatmap (no chart libraries)</td></tr>
+    <tr><td>Persistence</td><td>Browser localStorage</td></tr>
+    <tr><td>Hosting</td><td>Static deploy (surge.sh / GitHub Pages)</td></tr>
+  </table>
+
+  <h2>4. Installation / Setup Instructions</h2>
+  <p>The app is static and runs entirely in the browser. To run locally:</p>
+  <pre>git clone https://github.com/ZhenyuanPAN822/momentum-habit-tracker.git
+cd momentum-habit-tracker
+npm install
+npm run dev      # open the printed http://localhost:5173 URL
+
+# production build
+npm run build    # outputs static files to dist/
+npm run preview  # serve the built site</pre>
+  <p>No environment variables, API keys, or backend services are required.</p>
+
+  <h2>5. Usage</h2>
+  <ol>
+    <li>Open the live demo — a few sample habits are seeded so you can explore immediately.</li>
+    <li>Tap a habit in <b>Today</b> to check it in; watch the streak, stats and heatmap update.</li>
+    <li>Use <b>+ Add a habit</b> to create your own (name, emoji, colour).</li>
+    <li>Review your <b>Consistency</b> heatmap and per-habit cards to keep your streak alive.</li>
+  </ol>
+
+  <h2>6. Team Member Details</h2>
+  <p>Solo submission.</p>
+  <table>
+    <tr><th>Name</th><th>Role</th><th>Contact</th></tr>
+    <tr><td>Zhenyuan Pan</td><td>Design &amp; development (solo)</td><td>github.com/ZhenyuanPAN822</td></tr>
+  </table>
+  <p style="color:var(--mute);font-size:.9rem">(Update the name/contact above if needed before submitting.)</p>
+
+  <h2>7. References &amp; Resources Used</h2>
+  <ul>
+    <li>React — <a href="https://react.dev">react.dev</a></li>
+    <li>Vite — <a href="https://vite.dev">vite.dev</a></li>
+    <li>Tailwind CSS — <a href="https://tailwindcss.com">tailwindcss.com</a></li>
+    <li>Fonts: Bricolage Grotesque &amp; Inter via Google Fonts</li>
+    <li>Heatmap concept inspired by the GitHub contribution graph (implemented from scratch, no third-party chart library)</li>
+  </ul>
+</div>
+</body>
+</html>

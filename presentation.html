@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Momentum — Web Champ Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --paper:#faf6f0; --ink:#211b16; --ember:#e0532a; --mute:#7a6f66; --line:#e7ddd0; --card:#fffdf9; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:#e7ddd0; }
+  .slide { width:100%; min-height:100vh; background:var(--paper); padding:7vw 8vw; display:flex; flex-direction:column; justify-content:center; page-break-after:always; position:relative; }
+  .disp { font-family:'Bricolage Grotesque',sans-serif; line-height:1.02; letter-spacing:-.02em; }
+  .eyebrow { font-size:.85rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ember); }
+  h1 { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:5.2rem; line-height:.98; letter-spacing:-.03em; margin-top:1.5rem; }
+  h2 { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:3.2rem; line-height:1; margin-top:.8rem; }
+  p.lead { font-size:1.6rem; color:var(--mute); margin-top:1.5rem; max-width:38ch; line-height:1.4; }
+  ul { margin-top:2rem; list-style:none; display:grid; gap:1rem; max-width:60ch; }
+  li { font-size:1.35rem; padding-left:2.2rem; position:relative; line-height:1.4; }
+  li::before { content:""; position:absolute; left:0; top:.55em; width:1.1rem; height:1.1rem; border-radius:5px; background:var(--ember); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2rem; max-width:70ch; }
+  .chip { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1rem 1.3rem; font-size:1.15rem; font-weight:500; }
+  .chip b { font-family:'Bricolage Grotesque'; }
+  .foot { position:absolute; bottom:5vh; left:8vw; right:8vw; display:flex; justify-content:space-between; font-size:.95rem; color:var(--mute); }
+  .num { position:absolute; top:5vh; right:8vw; font-family:'Bricolage Grotesque'; font-weight:700; color:var(--ember); font-size:1.1rem; }
+  .pill { display:inline-block; background:#fff; border:1px solid var(--line); border-radius:999px; padding:.5rem 1.1rem; font-size:1rem; font-weight:600; margin-top:2rem; }
+  @media print { body{background:#fff;} @page{ size:A4 landscape; margin:0; } .slide{ min-height:100vh; } }
+</style>
+</head>
+<body>
+
+  <section class="slide">
+    <div class="eyebrow">Web Champ · Submission</div>
+    <h1 class="disp">Momentum</h1>
+    <p class="lead">Build better habits, one day at a time — a calm, private, local-first habit tracker.</p>
+    <span class="pill">🔥 Live demo · https://zhenyuanpan-momentum.surge.sh</span>
+    <div class="foot"><span>Zhenyuan Pan · Solo</span><span>A fully-functional web application</span></div>
+  </section>
+
+  <section class="slide">
+    <span class="num">01</span>
+    <div class="eyebrow">Problem Statement</div>
+    <h2 class="disp">Most habit apps get abandoned in a week.</h2>
+    <p class="lead">They demand sign-ups, sell your data, gamify everything into noise, and bury the one thing that actually keeps people going: visible, day-by-day consistency.</p>
+  </section>
+
+  <section class="slide">
+    <span class="num">02</span>
+    <div class="eyebrow">Proposed Solution</div>
+    <h2 class="disp">A calm tracker built around momentum.</h2>
+    <p class="lead">Momentum puts your streak front and centre, lets you check in with a tap, and shows your consistency as a GitHub-style heatmap — so progress is something you can see and protect. No account, nothing leaves your browser.</p>
+  </section>
+
+  <section class="slide">
+    <span class="num">03</span>
+    <div class="eyebrow">Key Features</div>
+    <h2 class="disp">What it does</h2>
+    <ul>
+      <li><b>Daily check-ins</b> — tap to mark a habit done; streaks update instantly.</li>
+      <li><b>Per-habit streaks</b> + personal best, each habit colour-coded.</li>
+      <li><b>Consistency heatmap</b> — a 20-week GitHub-style grid of your activity.</li>
+      <li><b>Live stats</b> — 30-day completion %, total check-ins, active habits.</li>
+      <li><b>Local-first & private</b> — runs entirely in the browser, no sign-up.</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <span class="num">04</span>
+    <div class="eyebrow">Technologies Used</div>
+    <h2 class="disp">How it's built</h2>
+    <div class="grid">
+      <div class="chip"><b>React 19</b> — UI</div>
+      <div class="chip"><b>Vite 8</b> — build & dev</div>
+      <div class="chip"><b>Tailwind CSS 3</b> — design system</div>
+      <div class="chip"><b>localStorage</b> — private persistence</div>
+      <div class="chip"><b>Bricolage Grotesque</b> — type</div>
+      <div class="chip"><b>Hand-built SVG/CSS</b> — heatmap, no chart libs</div>
+    </div>
+    <span class="pill">Source · https://github.com/ZhenyuanPAN822/momentum-habit-tracker</span>
+  </section>
+
+  <section class="slide">
+    <span class="num">05</span>
+    <div class="eyebrow">Future Improvements</div>
+    <h2 class="disp">What's next</h2>
+    <ul>
+      <li>Reminders & optional notifications (PWA, fully on-device).</li>
+      <li>Weekly/monthly goals and flexible schedules (e.g. 3× per week).</li>
+      <li>Insights: best day, longest streak, completion trends over time.</li>
+      <li>Optional encrypted sync across devices.</li>
+      <li>Accessibility pass + dark mode.</li>
+    </ul>
+    <div class="foot"><span>Momentum — protect your streak.</span><span>Thank you 🔥</span></div>
+  </section>
+
+</body>
+</html>
